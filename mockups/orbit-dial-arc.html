@@ -25,7 +25,7 @@
     body {
       font-family: var(--font);
       color: var(--ink);
-      background: #f3f3f6;
+      background: #ffffff;
       letter-spacing: -0.02em;
     }
 
@@ -49,8 +49,8 @@
     }
     .dial-wrap {
       position: relative;
-      width: min(92vw, 560px);
-      height: min(92vw, 560px);
+      width: min(94vw, 620px);
+      height: min(94vw, 620px);
       touch-action: none;
       user-select: none;
     }
@@ -108,7 +108,7 @@
       { id: "github", name: "GitHub", icon: "globe", hub: ["GitHub", "web link"], children: [] },
       { id: "downloads", name: "Downloads", icon: "download", hub: ["Downloads", "folder"], children: ["Open", "Recent"] },
       { id: "tools", name: "Tools", icon: "wrench", hub: ["Tools", "4 tools"], children: ["Formatter", "Secrets", "Base64", "Cert"] },
-      { id: "calc", name: "Calculator", icon: "calc", hub: ["Calc", "calculator"], children: [] },
+      { id: "calc", name: "Calculator", icon: "calc", hub: ["Calculator", "calculator"], children: [] },
       { id: "explorer", name: "Explorer", icon: "folder", hub: ["Explorer", "files"], children: [] },
       { id: "settings", name: "Settings", icon: "gear", hub: ["Settings", "SwiftX"], children: ["Orbit", "Look", "Theme"] },
       { id: "close", name: "Close", icon: "close", hub: ["Close", "dismiss"], children: [] },
@@ -132,11 +132,11 @@
     const CX = 280, CY = 280;
     const HUB = 78;
     const INNER = 98;
-    const OUTER = 172;
-    const CHILD_INNER = 184;
-    const CHILD_OUTER = 222;
-    const GAP = 0.055;
-    const CORNER = 18;
+    const OUTER = 176;
+    const CHILD_INNER = 188;
+    const CHILD_OUTER = 238;
+    const GAP = 0.05;
+    const CORNER = 16;
     const N = ITEMS.length;
     const TAU = Math.PI * 2;
 
@@ -206,49 +206,34 @@
       ].join(" ");
     }
 
-    function arcPath(r, a0, a1, reverse) {
-      const start = reverse ? a1 : a0;
-      const end = reverse ? a0 : a1;
-      const sweep = reverse ? 0 : 1;
-      const large = Math.abs(a1 - a0) > Math.PI ? 1 : 0;
-      const [x0, y0] = polar(r, start);
-      const [x1, y1] = polar(r, end);
-      return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+    function normAngle(a) {
+      let n = a % TAU;
+      if (n < 0) n += TAU;
+      return n;
     }
 
-    function uprightReverse(mid) {
-      let a = mid % TAU;
-      if (a < 0) a += TAU;
-      return a > Math.PI * 0.5 && a < Math.PI * 1.5;
+    function shouldFlip(a) {
+      const n = normAngle(a);
+      // Sides match the reference: letter tops point outward.
+      // The lower sector flips so those labels stay readable.
+      return n > Math.PI * 0.68 && n < Math.PI * 1.32;
     }
 
-    function parentFlip(mid) {
-      let a = mid % TAU;
-      if (a < 0) a += TAU;
-      return a > Math.PI * 0.42 && a < Math.PI * 1.12;
+    function rotationFor(a, flip) {
+      const deg = (a * 180) / Math.PI;
+      return flip ? deg + 180 : deg;
     }
 
-    function tangentDeg(a) {
-      let deg = (a * 180) / Math.PI;
-      let norm = deg % 360;
-      if (norm < 0) norm += 360;
-      if (norm > 70 && norm < 250) deg += 180;
-      return deg;
-    }
-
-    function curvedChars(text, mid, radius, color, size) {
+    function curvedChars(text, mid, radius, color, size, flip) {
       const chars = [...text];
-      const spacing = size * 0.62;
+      const spacing = size * 0.58;
       const total = spacing * Math.max(0, chars.length - 1);
-      let a = mid % TAU;
-      if (a < 0) a += TAU;
-      const deg = a * 180 / Math.PI;
-      const flip = deg > 70 && deg < 250;
+      const dir = flip ? -1 : 1;
       return chars.map((ch, i) => {
         const offset = -total / 2 + i * spacing;
-        const angle = mid + (flip ? -offset : offset) / radius;
+        const angle = mid + (dir * offset) / radius;
         const [x, y] = polar(radius, angle);
-        return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" fill="${color}" font-size="${size}" font-weight="650" font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(${tangentDeg(angle).toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)})">${ch}</text>`;
+        return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" fill="${color}" font-size="${size}" font-weight="650" font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rotationFor(angle, flip).toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)})">${ch}</text>`;
       }).join("");
     }
 
@@ -272,13 +257,21 @@
         const path = roundedWedge(slot.start, slot.end, INNER, OUTER, CORNER);
         let content = "";
         if (on) {
-          const textR = (INNER + OUTER) / 2 + 2;
-          const iconShift = Math.min(0.34, slot.span * 0.36);
-          const iconA = slot.mid - iconShift;
+          const textR = (INNER + OUTER) / 2;
+          const size = item.name.length > 8 ? 12 : 13;
+          const iconSize = 16;
+          const gap = 8;
+          const spacing = size * 0.58;
+          const textWidth = spacing * Math.max(0, item.name.length - 1);
+          const group = iconSize + gap + textWidth;
+          const flip = shouldFlip(slot.mid);
+          const dir = flip ? -1 : 1;
+          const iconA = slot.mid + dir * (-group / 2 + iconSize / 2) / textR;
+          const textMid = slot.mid + dir * (-group / 2 + iconSize + gap + textWidth / 2) / textR;
           const [ix, iy] = polar(textR, iconA);
           content = `
-            ${iconMarkup(item.icon, ix, iy, tangentDeg(iconA), ink, 16)}
-            ${curvedChars(item.name, slot.mid + iconShift * 0.35, textR, ink, 13)}`;
+            ${iconMarkup(item.icon, ix, iy, rotationFor(iconA, flip), ink, iconSize)}
+            ${curvedChars(item.name, textMid, textR, ink, size, flip)}`;
         } else {
           const [ix, iy] = polar((INNER + OUTER) / 2, slot.mid);
           content = iconMarkup(item.icon, ix, iy, 0, ink, Math.max(14, Math.min(20, slot.span * 28)));
@@ -297,18 +290,18 @@
           const a1 = a0 + span;
           const mid = (a0 + a1) / 2;
           const on = i === child;
-          const fill = on ? "#141416" : "#ececf1";
+          const fill = on ? "#141416" : "#e4e4ea";
           const ink = on ? "#ffffff" : "#3a3a40";
-          const reverse = uprightReverse(mid);
+          const flip = shouldFlip(slot.mid);
           const textR = (CHILD_INNER + CHILD_OUTER) / 2;
           const glow = on ? `
-            <path d="${roundedWedge(a0 - 0.012, a0 + 0.05, CHILD_INNER - 2, CHILD_OUTER + 3, 14)}" fill="url(#glowA)" opacity=".95"/>
-            <path d="${roundedWedge(a1 - 0.05, a1 + 0.012, CHILD_INNER - 2, CHILD_OUTER + 3, 14)}" fill="url(#glowB)" opacity=".95"/>
+            <path d="${roundedWedge(a0 - 0.03, a0 + 0.08, CHILD_INNER - 5, CHILD_OUTER + 6, 16)}" fill="url(#glowA)" opacity=".9" filter="url(#glowBlur)"/>
+            <path d="${roundedWedge(a1 - 0.08, a1 + 0.03, CHILD_INNER - 5, CHILD_OUTER + 6, 16)}" fill="url(#glowB)" opacity=".9" filter="url(#glowBlur)"/>
           ` : "";
           return `<g data-child="${i}">
             ${glow}
-            <path d="${roundedWedge(a0, a1, CHILD_INNER, CHILD_OUTER, 14)}" fill="${fill}"/>
-            ${curvedChars(name, mid, textR, ink, 11)}
+            <path d="${roundedWedge(a0, a1, CHILD_INNER, CHILD_OUTER, 15)}" fill="${fill}"/>
+            ${curvedChars(name, mid, textR, ink, name.length > 7 ? 11 : 12, flip)}
           </g>`;
         }).join("");
       }
@@ -333,6 +326,9 @@
           <linearGradient id="dg3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2CD098"/><stop offset="1" stop-color="#1D4ADB"/></linearGradient>
           <linearGradient id="glowA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb000"/><stop offset="1" stop-color="#ff6a00"/></linearGradient>
           <linearGradient id="glowB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ad0ff"/><stop offset="1" stop-color="#2f7dff"/></linearGradient>
+          <filter id="glowBlur" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.4"/>
+          </filter>
           <filter id="hubShadow" x="-40%" y="-40%" width="180%" height="180%">
             <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".08"/>
           </filter>
@@ -380,7 +376,7 @@
 
     function hit(pt) {
       const slots = ranges(spans);
-      if (hover >= 0 && ITEMS[hover].children.length && pt.r >= CHILD_INNER - 4 && pt.r <= CHILD_OUTER + 8) {
+      if (hover >= 0 && ITEMS[hover].children.length && pt.r >= CHILD_INNER - 4 && pt.r <= CHILD_OUTER + 10) {
         const slot = slots[hover];
         if (pt.a >= slot.start - 0.04 && pt.a <= slot.end + 0.04) {
           const count = ITEMS[hover].children.length;
