@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwiftX — Orbit dial arc variation</title>
+  <link rel="icon" href="../website/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("../website/assets/fonts/inter-latin-var.woff2") format("woff2");
+    }
+
+    :root {
+      --ink: #1c1c1e;
+      --muted: #6e6e73;
+      --font: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: #f3f3f6;
+      letter-spacing: -0.02em;
+    }
+
+    .app { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 22px 6px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 650; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+    .mark { width: 28px; height: 28px; }
+    .controls { display: flex; gap: 8px; }
+    button.ctrl {
+      appearance: none; border: 1px solid rgba(28,28,30,.08); background: #fff;
+      border-radius: 999px; padding: 8px 13px; font: inherit; font-size: 13px; cursor: pointer;
+    }
+
+    .stage {
+      display: grid; place-items: center; padding: 8px 16px 12px;
+    }
+    .dial-wrap {
+      position: relative;
+      width: min(92vw, 560px);
+      height: min(92vw, 560px);
+      touch-action: none;
+      user-select: none;
+    }
+    .dial-wrap svg { width: 100%; height: 100%; overflow: visible; display: block; }
+
+    .caption {
+      text-align: center; color: #5c5c62; font-size: 15px; min-height: 22px; margin: 0 0 8px;
+    }
+    .hint {
+      max-width: 640px; margin: 0 auto; padding: 0 22px 28px;
+      color: var(--muted); font-size: 13px; line-height: 1.45; text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF0A76"/><stop offset="1" stop-color="#FFD510"/></linearGradient>
+            <linearGradient id="g1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2CD098"/><stop offset="1" stop-color="#1D4ADB"/></linearGradient>
+            <linearGradient id="g2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F1067E"/><stop offset="1" stop-color="#1A65B5"/></linearGradient>
+            <linearGradient id="g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2CD098"/><stop offset="1" stop-color="#1D4ADB"/></linearGradient>
+          </defs>
+          <path d="M0 0H12.4956A10.9044 10.9044 0 0 1 23.4 10.9044V23.4H10.9044A10.9044 10.9044 0 0 1 0 12.4956Z" fill="url(#g0)"/>
+          <path transform="translate(24.6 0)" d="M23.4 0V12.4956A10.9044 10.9044 0 0 1 12.4956 23.4H0V10.9044A10.9044 10.9044 0 0 1 10.9044 0Z" fill="url(#g1)"/>
+          <path transform="translate(24.6 24.6)" d="M0 0H12.4956A10.9044 10.9044 0 0 1 23.4 10.9044V23.4H10.9044A10.9044 10.9044 0 0 1 0 12.4956Z" fill="url(#g2)"/>
+          <path transform="translate(0 24.6)" d="M23.4 0V12.4956A10.9044 10.9044 0 0 1 12.4956 23.4H0V10.9044A10.9044 10.9044 0 0 1 10.9044 0Z" fill="url(#g3)"/>
+        </svg>
+        <div>
+          <h1>SwiftX orbit dial · arc variation</h1>
+          <p>Hover expands the active item, compresses the rest, and opens child arcs.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="ctrl" id="resetBtn" type="button">Reset</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="dial-wrap" id="dial"></div>
+    </div>
+    <p class="caption" id="caption">Hover an item to expand it.</p>
+    <p class="hint">Resting items keep a centered icon. On hover, the active wedge grows, its neighbors compress, and the icon plus curved label follow the arc. Items with children open a matching outer arc; items without children expand to a default size.</p>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: "notepad", name: "Notepad", icon: "notepad", hub: ["Notepad", "quick notes"], children: [] },
+      { id: "github", name: "GitHub", icon: "globe", hub: ["GitHub", "web link"], children: [] },
+      { id: "downloads", name: "Downloads", icon: "download", hub: ["Downloads", "folder"], children: ["Open", "Recent"] },
+      { id: "tools", name: "Tools", icon: "wrench", hub: ["Tools", "4 tools"], children: ["Formatter", "Secrets", "Base64", "Cert"] },
+      { id: "calc", name: "Calculator", icon: "calc", hub: ["Calc", "calculator"], children: [] },
+      { id: "explorer", name: "Explorer", icon: "folder", hub: ["Explorer", "files"], children: [] },
+      { id: "settings", name: "Settings", icon: "gear", hub: ["Settings", "SwiftX"], children: ["Orbit", "Look", "Theme"] },
+      { id: "close", name: "Close", icon: "close", hub: ["Close", "dismiss"], children: [] },
+    ];
+
+    const ICONS = {
+      notepad: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.8 11.5h5.4M9.8 14.5h5.4M9.8 17.5h3.2"/>',
+      globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"/>',
+      download: '<path d="M12 4v10.5M7.6 10.4 12 14.8l4.4-4.4M5 19h14"/>',
+      wrench: '<path d="M14.6 3.6a4.6 4.6 0 0 0-4.1 6.3L4.3 16.1a1.9 1.9 0 0 0 2.7 2.7l6.2-6.2a4.6 4.6 0 0 0 6.3-4.1L17 10.6l-2.6-.4-.4-2.6z"/>',
+      calc: '<rect x="6" y="3" width="12" height="18" rx="2.2"/><rect x="8.6" y="5.6" width="6.8" height="3.4" rx=".7"/><path d="M9.2 12.6h.01M12 12.6h.01M14.8 12.6h.01M9.2 15.6h.01M12 15.6h.01M14.8 15.6h.01M9.2 18.4h.01M12 18.4h.01M14.8 18.4h.01"/>',
+      folder: '<path d="M3.5 7.2c0-1 .8-1.7 1.7-1.7h4.1l2 2h7.5c1 0 1.7.8 1.7 1.7v7.9c0 1-.8 1.7-1.7 1.7H5.2c-1 0-1.7-.8-1.7-1.7z"/><path d="M3.5 10h17"/>',
+      gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.4v2.2M12 18.4v2.2M4.9 6.5l1.6 1.6M17.5 16l1.6 1.6M3.4 12h2.2M18.4 12h2.2M4.9 17.5l1.6-1.6M17.5 8l1.6-1.6"/>',
+      close: '<path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/>',
+    };
+
+    const dial = document.getElementById("dial");
+    const caption = document.getElementById("caption");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const CX = 280, CY = 280;
+    const HUB = 78;
+    const INNER = 98;
+    const OUTER = 172;
+    const CHILD_INNER = 184;
+    const CHILD_OUTER = 222;
+    const GAP = 0.055;
+    const CORNER = 18;
+    const N = ITEMS.length;
+    const TAU = Math.PI * 2;
+
+    let hover = -1;
+    let child = -1;
+    let spans = ITEMS.map(() => restSpan());
+    let targets = spans.slice();
+    let raf = 0;
+
+    function restSpan() { return (TAU - N * GAP) / N; }
+
+    function activeSpan(item) {
+      const count = item.children.length;
+      if (count === 0) return 0.92;
+      return Math.min(1.85, 0.78 + count * 0.24);
+    }
+
+    function polar(r, a) {
+      return [CX + Math.sin(a) * r, CY - Math.cos(a) * r];
+    }
+
+    function layout(active) {
+      const next = ITEMS.map(() => restSpan());
+      if (active < 0) return next;
+      const want = activeSpan(ITEMS[active]);
+      const minOther = 0.22;
+      const room = TAU - N * GAP;
+      const activeClamped = Math.min(want, room - (N - 1) * minOther);
+      const other = (room - activeClamped) / (N - 1);
+      for (let i = 0; i < N; i++) next[i] = i === active ? activeClamped : other;
+      return next;
+    }
+
+    function ranges(spanList) {
+      const out = [];
+      let a = -spanList[0] / 2;
+      for (let i = 0; i < N; i++) {
+        const start = a + GAP / 2;
+        const end = a + spanList[i] - GAP / 2;
+        out.push({ start, end, mid: (start + end) / 2, span: end - start });
+        a += spanList[i] + GAP;
+      }
+      // Recenter so item 0 stays near the top. The loop starts item 0 centered on 0
+      // only if we began at -span/2, which we did. Good.
+      return out;
+    }
+
+    function roundedWedge(a0, a1, r0, r1, cr) {
+      const span = Math.max(0.05, a1 - a0);
+      const radius = Math.max(6, Math.min(cr, (r1 - r0) * 0.38, span * ((r0 + r1) / 2) * 0.32));
+      const oIn = Math.min(span * 0.32, radius / r1);
+      const iIn = Math.min(span * 0.32, radius / r0);
+      const p = (r, a) => polar(r, a).map((v) => v.toFixed(2)).join(" ");
+      const largeO = (a1 - a0 - 2 * oIn) > Math.PI ? 1 : 0;
+      const largeI = (a1 - a0 - 2 * iIn) > Math.PI ? 1 : 0;
+      return [
+        `M ${p(r1, a0 + oIn)}`,
+        `A ${r1} ${r1} 0 ${largeO} 1 ${p(r1, a1 - oIn)}`,
+        `Q ${p(r1, a1)} ${p(r1 - radius, a1)}`,
+        `L ${p(r0 + radius, a1)}`,
+        `Q ${p(r0, a1)} ${p(r0, a1 - iIn)}`,
+        `A ${r0} ${r0} 0 ${largeI} 0 ${p(r0, a0 + iIn)}`,
+        `Q ${p(r0, a0)} ${p(r0 + radius, a0)}`,
+        `L ${p(r1 - radius, a0)}`,
+        `Q ${p(r1, a0)} ${p(r1, a0 + oIn)}`,
+        "Z",
+      ].join(" ");
+    }
+
+    function arcPath(r, a0, a1, reverse) {
+      const start = reverse ? a1 : a0;
+      const end = reverse ? a0 : a1;
+      const sweep = reverse ? 0 : 1;
+      const large = Math.abs(a1 - a0) > Math.PI ? 1 : 0;
+      const [x0, y0] = polar(r, start);
+      const [x1, y1] = polar(r, end);
+      return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+    }
+
+    function uprightReverse(mid) {
+      let a = mid % TAU;
+      if (a < 0) a += TAU;
+      return a > Math.PI * 0.5 && a < Math.PI * 1.5;
+    }
+
+    function parentFlip(mid) {
+      let a = mid % TAU;
+      if (a < 0) a += TAU;
+      return a > Math.PI * 0.42 && a < Math.PI * 1.12;
+    }
+
+    function tangentDeg(a) {
+      let deg = (a * 180) / Math.PI;
+      let norm = deg % 360;
+      if (norm < 0) norm += 360;
+      if (norm > 70 && norm < 250) deg += 180;
+      return deg;
+    }
+
+    function curvedChars(text, mid, radius, color, size) {
+      const chars = [...text];
+      const spacing = size * 0.62;
+      const total = spacing * Math.max(0, chars.length - 1);
+      let a = mid % TAU;
+      if (a < 0) a += TAU;
+      const deg = a * 180 / Math.PI;
+      const flip = deg > 70 && deg < 250;
+      return chars.map((ch, i) => {
+        const offset = -total / 2 + i * spacing;
+        const angle = mid + (flip ? -offset : offset) / radius;
+        const [x, y] = polar(radius, angle);
+        return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" fill="${color}" font-size="${size}" font-weight="650" font-family="Inter, Segoe UI, sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(${tangentDeg(angle).toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)})">${ch}</text>`;
+      }).join("");
+    }
+
+    function iconMarkup(name, x, y, rot, color, size) {
+      return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(2)}) translate(${-size / 2} ${-size / 2})" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24">${ICONS[name]}</svg>
+      </g>`;
+    }
+
+    function render() {
+      const slots = ranges(spans);
+      const active = hover >= 0 ? ITEMS[hover] : null;
+      const hubTitle = active ? active.hub[0] : "";
+      const hubSub = active ? active.hub[1] : "";
+
+      const wedges = ITEMS.map((item, i) => {
+        const slot = slots[i];
+        const on = i === hover;
+        const fill = on ? "#141416" : "#e4e4ea";
+        const ink = on ? "#ffffff" : "#3a3a40";
+        const path = roundedWedge(slot.start, slot.end, INNER, OUTER, CORNER);
+        let content = "";
+        if (on) {
+          const textR = (INNER + OUTER) / 2 + 2;
+          const iconShift = Math.min(0.34, slot.span * 0.36);
+          const iconA = slot.mid - iconShift;
+          const [ix, iy] = polar(textR, iconA);
+          content = `
+            ${iconMarkup(item.icon, ix, iy, tangentDeg(iconA), ink, 16)}
+            ${curvedChars(item.name, slot.mid + iconShift * 0.35, textR, ink, 13)}`;
+        } else {
+          const [ix, iy] = polar((INNER + OUTER) / 2, slot.mid);
+          content = iconMarkup(item.icon, ix, iy, 0, ink, Math.max(14, Math.min(20, slot.span * 28)));
+        }
+        return `<g data-slot="${i}"><path d="${path}" fill="${fill}"/>${content}</g>`;
+      }).join("");
+
+      let children = "";
+      if (active && active.children.length && hover >= 0) {
+        const slot = slots[hover];
+        const count = active.children.length;
+        const gap = 0.03;
+        const span = (slot.span - gap * (count - 1)) / count;
+        children = active.children.map((name, i) => {
+          const a0 = slot.start + i * (span + gap);
+          const a1 = a0 + span;
+          const mid = (a0 + a1) / 2;
+          const on = i === child;
+          const fill = on ? "#141416" : "#ececf1";
+          const ink = on ? "#ffffff" : "#3a3a40";
+          const reverse = uprightReverse(mid);
+          const textR = (CHILD_INNER + CHILD_OUTER) / 2;
+          const glow = on ? `
+            <path d="${roundedWedge(a0 - 0.012, a0 + 0.05, CHILD_INNER - 2, CHILD_OUTER + 3, 14)}" fill="url(#glowA)" opacity=".95"/>
+            <path d="${roundedWedge(a1 - 0.05, a1 + 0.012, CHILD_INNER - 2, CHILD_OUTER + 3, 14)}" fill="url(#glowB)" opacity=".95"/>
+          ` : "";
+          return `<g data-child="${i}">
+            ${glow}
+            <path d="${roundedWedge(a0, a1, CHILD_INNER, CHILD_OUTER, 14)}" fill="${fill}"/>
+            ${curvedChars(name, mid, textR, ink, 11)}
+          </g>`;
+        }).join("");
+      }
+
+      const hub = active
+        ? `<text x="${CX}" y="${CY - 4}" text-anchor="middle" fill="#1c1c1e" font-size="34" font-weight="700" font-family="Inter, Segoe UI, sans-serif">${hubTitle}</text>
+           <text x="${CX}" y="${CY + 18}" text-anchor="middle" fill="#8e8e93" font-size="12" font-family="Inter, Segoe UI, sans-serif">${hubSub}</text>`
+        : `<g transform="translate(${CX - 22} ${CY - 22})">
+            <svg width="44" height="44" viewBox="0 0 48 48">
+              <path d="M0 0H12.4956A10.9044 10.9044 0 0 1 23.4 10.9044V23.4H10.9044A10.9044 10.9044 0 0 1 0 12.4956Z" fill="url(#dg0)"/>
+              <path transform="translate(24.6 0)" d="M23.4 0V12.4956A10.9044 10.9044 0 0 1 12.4956 23.4H0V10.9044A10.9044 10.9044 0 0 1 10.9044 0Z" fill="url(#dg1)"/>
+              <path transform="translate(24.6 24.6)" d="M0 0H12.4956A10.9044 10.9044 0 0 1 23.4 10.9044V23.4H10.9044A10.9044 10.9044 0 0 1 0 12.4956Z" fill="url(#dg2)"/>
+              <path transform="translate(0 24.6)" d="M23.4 0V12.4956A10.9044 10.9044 0 0 1 12.4956 23.4H0V10.9044A10.9044 10.9044 0 0 1 10.9044 0Z" fill="url(#dg3)"/>
+            </svg>
+          </g>`;
+
+      dial.innerHTML = `<svg viewBox="0 0 560 560" role="img" aria-label="SwiftX orbit dial arc variation">
+        <defs>
+          <linearGradient id="dg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF0A76"/><stop offset="1" stop-color="#FFD510"/></linearGradient>
+          <linearGradient id="dg1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2CD098"/><stop offset="1" stop-color="#1D4ADB"/></linearGradient>
+          <linearGradient id="dg2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F1067E"/><stop offset="1" stop-color="#1A65B5"/></linearGradient>
+          <linearGradient id="dg3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2CD098"/><stop offset="1" stop-color="#1D4ADB"/></linearGradient>
+          <linearGradient id="glowA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb000"/><stop offset="1" stop-color="#ff6a00"/></linearGradient>
+          <linearGradient id="glowB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ad0ff"/><stop offset="1" stop-color="#2f7dff"/></linearGradient>
+          <filter id="hubShadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".08"/>
+          </filter>
+        </defs>
+        ${children}
+        ${wedges}
+        <circle cx="${CX}" cy="${CY}" r="${HUB}" fill="#fff" filter="url(#hubShadow)"/>
+        ${hub}
+      </svg>`;
+    }
+
+    function setCaption() {
+      if (hover < 0) { caption.textContent = "Hover an item to expand it."; return; }
+      const item = ITEMS[hover];
+      if (child >= 0 && item.children[child]) caption.textContent = `${item.name} · ${item.children[child]}`;
+      else if (item.children.length) caption.textContent = `${item.name} — move outward for actions`;
+      else caption.textContent = item.name;
+    }
+
+    function tick() {
+      let moving = false;
+      spans = spans.map((span, i) => {
+        const next = span + (targets[i] - span) * 0.22;
+        if (Math.abs(targets[i] - next) > 0.001) moving = true;
+        return next;
+      });
+      render();
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    }
+
+    function animateTo(active) {
+      targets = layout(active);
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+
+    function localPoint(ev) {
+      const box = dial.getBoundingClientRect();
+      const x = ((ev.clientX - box.left) / box.width) * 560;
+      const y = ((ev.clientY - box.top) / box.height) * 560;
+      const dx = x - CX, dy = y - CY;
+      let a = Math.atan2(dx, -dy);
+      if (a < 0) a += TAU;
+      return { r: Math.hypot(dx, dy), a };
+    }
+
+    function hit(pt) {
+      const slots = ranges(spans);
+      if (hover >= 0 && ITEMS[hover].children.length && pt.r >= CHILD_INNER - 4 && pt.r <= CHILD_OUTER + 8) {
+        const slot = slots[hover];
+        if (pt.a >= slot.start - 0.04 && pt.a <= slot.end + 0.04) {
+          const count = ITEMS[hover].children.length;
+          const gap = 0.03;
+          const span = (slot.span - gap * (count - 1)) / count;
+          const idx = Math.min(count - 1, Math.max(0, Math.floor((pt.a - slot.start) / (span + gap))));
+          return { hover, child: idx };
+        }
+      }
+      if (pt.r >= INNER - 6 && pt.r <= OUTER + 8) {
+        for (let i = 0; i < N; i++) {
+          if (pt.a >= slots[i].start && pt.a <= slots[i].end) return { hover: i, child: -1 };
+        }
+        // Gaps still belong to the nearest item so compression stays stable.
+        let best = 0, bestDist = Infinity;
+        slots.forEach((slot, i) => {
+          const d = Math.abs(Math.atan2(Math.sin(pt.a - slot.mid), Math.cos(pt.a - slot.mid)));
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        return { hover: best, child: -1 };
+      }
+      return { hover: -1, child: -1 };
+    }
+
+    function applyHit(next) {
+      const changed = next.hover !== hover;
+      hover = next.hover;
+      child = next.child;
+      if (changed) animateTo(hover);
+      else render();
+      setCaption();
+    }
+
+    dial.addEventListener("pointermove", (ev) => applyHit(hit(localPoint(ev))));
+    dial.addEventListener("pointerleave", () => applyHit({ hover: -1, child: -1 }));
+    resetBtn.addEventListener("click", () => applyHit({ hover: -1, child: -1 }));
+
+    render();
+  </script>
+</body>
+</html>
