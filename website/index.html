@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SwiftX</title>
+  <title>SwiftX — Radial App Launcher &amp; Quick-Access Orbit for Windows 11</title>
   <meta name="description" content="SwiftX is a floating radial app launcher for Windows 11. Summon an orbit of your apps, files, folders and links with a shortcut, a hot corner or the tray — plus built-in developer tools.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="light dark">
-  <link rel="canonical" href="https://www.swiftx-app.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://swiftx-app.com/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SwiftX">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="SwiftX — Everything you reach for. Right where you are.">
   <meta property="og:description" content="A quick-access radial app launcher for Windows 11. Launch apps, files, folders and links from one keystroke or a screen corner. Free, open source, private by design.">
-  <meta property="og:url" content="https://www.swiftx-app.com/">
-  <meta property="og:image" content="https://www.swiftx-app.com/assets/img/og.png">
+  <meta property="og:url" content="https://swiftx-app.com/">
+  <meta property="og:image" content="https://swiftx-app.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The SwiftX orbit: eight glass items around the four-petal SwiftX mark.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SwiftX — A quick-access orbit for Windows 11">
   <meta name="twitter:description" content="Summon your apps, files, folders and links with one keystroke or a screen corner. Free and open source.">
-  <meta name="twitter:image" content="https://www.swiftx-app.com/assets/img/og.png">
+  <meta name="twitter:image" content="https://swiftx-app.com/assets/img/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -42,17 +44,35 @@
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Windows 10 version 1809 or later, Windows 11",
     "processorRequirements": "x64, ARM64",
-    "softwareVersion": "3.0.1",
+    "softwareVersion": "3.0.2",
     "license": "https://opensource.org/licenses/MIT",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "downloadUrl": "https://apps.microsoft.com/detail/9pk5wx5sswts",
-    "url": "https://www.swiftx-app.com/",
-    "image": "https://www.swiftx-app.com/assets/img/og.png",
+    "url": "https://swiftx-app.com/",
+    "image": "https://swiftx-app.com/assets/img/og.png",
+    "screenshot": [
+      "https://swiftx-app.com/assets/img/screens/orbit-desktop.png",
+      "https://swiftx-app.com/assets/img/screens/orbit-settings.png",
+      "https://swiftx-app.com/assets/img/screens/dev-tools.png"
+    ],
+    "releaseNotes": "https://swiftx-app.com/changelog",
+    "isAccessibleForFree": true,
+    "author": { "@type": "Person", "name": "framedparadox", "url": "https://github.com/framedparadox" },
     "sameAs": [
       "https://github.com/framedparadox/SwiftX",
       "https://apps.microsoft.com/detail/9pk5wx5sswts"
     ]
   }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SwiftX",
+  "alternateName": "SwiftX for Windows 11",
+  "url": "https://swiftx-app.com/",
+  "inLanguage": "en"
+}
   </script>
   <script type="application/ld+json">
   {
@@ -118,11 +138,14 @@
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="#specs">Specs</a></li>
         <li><a href="#faq">Support</a></li>
-        <li><a href="changelog.html">Changelog</a></li>
-        <li><a href="more.html">More apps</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/more">More apps</a></li>
       </ul>
-      <!-- TODO: replace with real product id when listing goes live (matches StoreFeedback.ProductId in the app) -->
-      <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9pk5wx5sswts">Download</a>
+      <a class="nav-github" href="https://github.com/framedparadox/SwiftX" aria-label="SwiftX on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9pk5wx5sswts" aria-label="Download SwiftX from the Microsoft Store">Download</a>
     </div>
   </nav>
 
@@ -140,7 +163,6 @@
 
       <div class="wrap">
         <div class="hero-ctas">
-          <!-- TODO: replace with real product id when listing goes live -->
           <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9pk5wx5sswts">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.2H3zm0 13.8 7.4 1.1v-7.1H3zm8.3 1.2L21 21.5v-8.6h-9.7zm0-16.2v7.3H21V2.5z"/></svg>
             Get from Microsoft Store
@@ -172,7 +194,7 @@
       <div class="wrap">
         <div class="section-head center reveal">
           <p class="eyebrow">Summon</p>
-          <h2 class="title">Three ways in.<br>None of them in your way.</h2>
+          <h2 class="title">Four ways in.<br>None of them in your way.</h2>
           <p class="lede">The orbit is a transparent overlay. Only the items take input, and every other pixel is click-through, so it can cover the screen without covering your work.</p>
         </div>
 
@@ -210,6 +232,15 @@
           </article>
 
           <article class="tile reveal">
+            <span class="tile-kicker">Mouse</span>
+            <h3>Hold a button.</h3>
+            <p>Long-press the middle button by default and the orbit appears. Choose any of five buttons, with a long press, double-click or single press, in <strong>Settings → General → Invoke</strong>.</p>
+            <div class="tile-art" aria-hidden="true">
+              <svg width="120" height="180" viewBox="0 0 120 180" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="100" height="160" rx="50"/><path d="M60 10v70M10 80h100"/><rect x="50" y="34" width="20" height="36" rx="10" fill="var(--teal)" stroke="none"/></svg>
+            </div>
+          </article>
+
+          <article class="tile reveal">
             <span class="tile-kicker">Tray</span>
             <h3>Right beside the clock.</h3>
             <p>Left-click the tray icon to summon or dismiss. Right-click for the rest. <strong>Hide orbit</strong> is a real off switch: nothing brings it back until you say so.</p>
@@ -236,7 +267,7 @@
         <div class="section-head center reveal">
           <p class="eyebrow">Customize</p>
           <h2 class="title">Make the orbit <span class="grad">yours.</span></h2>
-          <p class="lede">Six slots for your own apps, files, folders, links and groups, with Settings and Close pinned to the last two. Then tune how it looks and how it answers the pointer. <strong>Every control below is live.</strong></p>
+          <p class="lede">Seven slots for your own apps, files, folders, links, groups and controls, with the SwiftX mark holding the eighth. Then tune how it looks and how it answers the pointer. <strong>Every control below is live.</strong></p>
         </div>
 
         <div class="config reveal">
@@ -349,11 +380,11 @@
             </div>
           </div>
           <div class="span-3 reveal">
-            <span class="big">19</span>
+            <span class="big">29</span>
             <h3>Languages, and counting.</h3>
             <p>Or follow Windows. Right-to-left languages mirror the tool windows.</p>
             <div class="langs" aria-label="Supported languages">
-              <span>English (US)</span><span>English (UK)</span><span>Français</span><span>Deutsch</span><span>Español</span><span>Italiano</span><span>Nederlands</span><span>Polski</span><span>Português (BR)</span><span>Português (PT)</span><span>Türkçe</span><span>Русский</span><span>العربية</span><span>עברית</span><span>हिन्दी</span><span>한국어</span><span>日本語</span><span>简体中文</span><span>繁體中文</span>
+              <span>Bahasa Indonesia</span><span>Čeština</span><span>Dansk</span><span>Norsk</span><span>Română</span><span>Svenska</span><span>Tiếng Việt</span><span>Українська</span><span>Ελληνικά</span><span>ไทย</span><span>English (US)</span><span>English (UK)</span><span>Français</span><span>Deutsch</span><span>Español</span><span>Italiano</span><span>Nederlands</span><span>Polski</span><span>Português (BR)</span><span>Português (PT)</span><span>Türkçe</span><span>Русский</span><span>العربية</span><span>עברית</span><span>हिन्दी</span><span>한국어</span><span>日本語</span><span>简体中文</span><span>繁體中文</span>
             </div>
           </div>
           <div class="span-2 reveal">
@@ -423,10 +454,10 @@
         </div>
 
         <div class="facts">
-          <div class="fact reveal"><span class="num grad">250 ms</span><h4>A deliberate dwell.</h4><p>A corner clipped in passing doesn't count. Rest for a quarter second and it fires.</p></div>
-          <div class="fact reveal"><span class="num grad">6 px</span><h4>A tiny trigger patch.</h4><p>The pointer stops dead against the screen edge, so a few pixels is all it ever needs.</p></div>
-          <div class="fact reveal"><span class="num grad">1×</span><h4>Once per visit.</h4><p>It re-arms only after you leave. A held mouse button never fires it, so window snaps still work.</p></div>
-          <div class="fact reveal"><span class="num grad">0</span><h4>System-wide mouse hooks.</h4><p>The pointer is polled on a timer the tray already owns. Per monitor, taskbar or not.</p></div>
+          <div class="fact reveal"><span class="num grad">250 ms</span><h3>A deliberate dwell.</h3><p>A corner clipped in passing doesn't count. Rest for a quarter second and it fires.</p></div>
+          <div class="fact reveal"><span class="num grad">6 px</span><h3>A tiny trigger patch.</h3><p>The pointer stops dead against the screen edge, so a few pixels is all it ever needs.</p></div>
+          <div class="fact reveal"><span class="num grad">1×</span><h3>Once per visit.</h3><p>It re-arms only after you leave. A held mouse button never fires it, so window snaps still work.</p></div>
+          <div class="fact reveal"><span class="num grad">0</span><h3>System-wide mouse hooks.</h3><p>The pointer is polled on a timer the tray already owns. Per monitor, taskbar or not.</p></div>
         </div>
       </div>
     </section>
@@ -464,7 +495,7 @@
           </figure>
           <figure class="shot">
             <div class="shot-frame"><img src="assets/img/screens/settings.png" alt="SwiftX Settings, General section, with five theme cards and the Invoke shortcut." width="1046" height="711" loading="lazy"></div>
-            <figcaption><b>Settings.</b> Five themes, your accent colour, 19 languages, the summon shortcut, startup, backup and reset.</figcaption>
+            <figcaption><b>Settings.</b> Five themes, your accent colour, 29 languages, the summon shortcut, startup, backup and reset.</figcaption>
           </figure>
           <figure class="shot">
             <div class="shot-frame"><img src="assets/img/screens/onboarding.png" alt="Step one of the SwiftX set-up guide: Welcome to SwiftX." width="881" height="706" loading="lazy"></div>
@@ -634,7 +665,7 @@
             </div>
           </div>
         </div>
-        <p class="center" style="margin-top:36px"><a class="link-arrow" href="privacy.html">Read the full privacy policy</a></p>
+        <p class="center" style="margin-top:36px"><a class="link-arrow" href="/privacy">Read the full privacy policy</a></p>
       </div>
     </section>
 
@@ -650,15 +681,16 @@
           <div class="spec"><dt>Compatibility</dt><dd><ul><li>Windows 11</li><li>Windows 10, version 1809 or later</li></ul></dd></div>
           <div class="spec"><dt>Architecture</dt><dd>Native x64 and ARM64 builds.</dd></div>
           <div class="spec"><dt>Runtime</dt><dd>WinUI 3 (Windows App SDK) on .NET 10.<small>Self-contained: nothing else to install.</small></dd></div>
-          <div class="spec"><dt>Summon</dt><dd><ul><li>Keyboard shortcut, <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>X</kbd> by default, fully remappable</li><li>Hot corner, any of the four, opening the orbit or a quadrant</li><li>Notification-area icon</li></ul></dd></div>
-          <div class="spec"><dt>Orbit</dt><dd><ul><li>Eight slots: six of yours, plus Settings and Close</li><li>Groups open an outer orbit of up to eight items</li><li>Radius 80 to 220 px · Small, Medium, Large · Circle, Squircle, Square</li><li>Hover styles: Invert, Zoom, Tint, Animate (Pulse, Bounce, Wobble, Shake, Spin, Float)</li></ul></dd></div>
-          <div class="spec"><dt>Item kinds</dt><dd>Application, File, Folder, Web link, Shortcut (.lnk), Group, Tool.</dd></div>
+          <div class="spec"><dt>Summon</dt><dd><ul><li>Keyboard shortcut, <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>X</kbd> by default, fully remappable</li><li>Hot corner, any of the four, opening the orbit or a quadrant</li><li>Mouse button, long press of the middle button by default</li><li>Notification-area icon</li></ul></dd></div>
+          <div class="spec"><dt>Orbit</dt><dd><ul><li>Eight slots: seven of yours, plus the SwiftX mark</li><li>Groups open an outer orbit of up to eight items</li><li>Radius 80 to 220 px · Small, Medium, Large · Circle, Squircle, Square, Hexagon</li><li>Hover styles: Invert, Zoom, Tint, Animate (Pulse, Bounce, Wobble, Shake, Spin, Float)</li></ul></dd></div>
+          <div class="spec"><dt>Item kinds</dt><dd>Application, File, Folder, Web link, Shortcut (.lnk), Group, Tool, Keyboard action.</dd></div>
+          <div class="spec"><dt>Controls</dt><dd>Home, Settings, Close, Lock, Sleep, Mute, Screenshot, Empty Recycle Bin and Task Manager.</dd></div>
           <div class="spec"><dt>Built-in tools</dt><dd>Data formatter, Quick Format, Secure values, Base64, Certificate.</dd></div>
           <div class="spec"><dt>Appearance</dt><dd>Light, Dark, Midnight, Frosted glass (three frost levels), System. Custom accent colour. Mica and acrylic throughout.</dd></div>
-          <div class="spec"><dt>Languages</dt><dd>19, plus System. Arabic and Hebrew mirror right-to-left.</dd></div>
+          <div class="spec"><dt>Languages</dt><dd>29, plus System. Arabic and Hebrew mirror right-to-left.</dd></div>
           <div class="spec"><dt>Accessibility</dt><dd>Full keyboard support with Esc to step back. Honours High Contrast and the Windows animation setting.</dd></div>
           <div class="spec"><dt>Your data</dt><dd>One JSON file at <code>%AppData%\SwiftX\orbit.json</code>, written atomically.<small>Export and import from Settings. Set <code>SWIFTX_DATA_DIR</code> for a portable install.</small></dd></div>
-          <div class="spec"><dt>Privacy</dt><dd>No telemetry, analytics or ads. <a href="privacy.html">Privacy policy</a></dd></div>
+          <div class="spec"><dt>Privacy</dt><dd>No telemetry, analytics or ads. <a href="/privacy">Privacy policy</a></dd></div>
         </dl>
       </div>
     </section>
@@ -673,7 +705,7 @@
         <div class="steps">
           <div class="step reveal">
             <h3>Download</h3>
-            <p>Grab the latest release from GitHub, for x64 or ARM64. It carries its own runtime, so there's nothing else to install.</p>
+            <p>Get it from the Microsoft Store, for x64 or ARM64. It carries its own runtime, so there's nothing else to install.</p>
             <p style="margin-top:14px"><a class="link-arrow" href="https://apps.microsoft.com/detail/9pk5wx5sswts">Get from Microsoft Store</a></p>
           </div>
           <div class="step reveal">
@@ -716,7 +748,7 @@ dotnet run   --project src/SwiftX/SwiftX.csproj -p:Platform=x64</pre>
           </details>
           <details>
             <summary>Does SwiftX collect any data?</summary>
-            <div class="answer"><p>No. There's no telemetry, no analytics and no crash reporting. Your configuration lives in one file on your PC. The only thing SwiftX ever asks the network for, on its own, is a website's icon when you add a web link to the orbit. <a href="privacy.html">Read the privacy policy</a>.</p></div>
+            <div class="answer"><p>No. There's no telemetry, no analytics and no crash reporting. Your configuration lives in one file on your PC. The only thing SwiftX ever asks the network for, on its own, is a website's icon when you add a web link to the orbit. <a href="/privacy">Read the privacy policy</a>.</p></div>
           </details>
           <details>
             <summary>I can't find SwiftX on the taskbar.</summary>
@@ -765,7 +797,6 @@ dotnet run   --project src/SwiftX/SwiftX.csproj -p:Platform=x64</pre>
         <h2 class="headline">Get SwiftX.</h2>
         <p class="lede">Free. Open source. Yours in a keystroke.</p>
         <div class="hero-ctas">
-          <!-- TODO: replace with real product id when listing goes live -->
           <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9pk5wx5sswts">Get from Microsoft Store</a>
           <a class="btn btn-ghost" href="https://github.com/framedparadox/SwiftX">Star on GitHub</a>
         </div>
@@ -783,14 +814,15 @@ dotnet run   --project src/SwiftX/SwiftX.csproj -p:Platform=x64</pre>
       </div>
       <div class="footer-crumb"><img src="assets/img/mark.svg" alt="" width="16" height="16"><span class="chev">›</span><span>SwiftX</span></div>
       <div class="footer-cols">
-        <div><h4>Explore</h4><ul><li><a href="#summon">Overview</a></li><li><a href="#customize">Customize</a></li><li><a href="#corner">Hot corner</a></li><li><a href="#tools">Built-in tools</a></li><li><a href="#specs">Tech specs</a></li><li><a href="more.html">More apps</a></li></ul></div>
-        <div><h4>Get SwiftX</h4><ul><li><a href="https://apps.microsoft.com/detail/9pk5wx5sswts">Microsoft Store</a></li><li><a href="changelog.html">Release history</a></li><li><a href="https://github.com/framedparadox/SwiftX/releases">GitHub releases</a></li><li><a href="#start">Build from source</a></li></ul></div>
-        <div><h4>Support</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="feedback.html">Feedback &amp; suggestions</a></li><li><a href="https://github.com/framedparadox/SwiftX/issues">Report an issue</a></li><li><a href="https://github.com/framedparadox/SwiftX#readme">Documentation</a></li></ul></div>
-        <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms and conditions</a></li><li><a href="https://github.com/framedparadox/SwiftX/blob/main/LICENSE">MIT Licence</a></li></ul></div>
+        <div><h2>Explore</h2><ul><li><a href="#summon">Overview</a></li><li><a href="#customize">Customize</a></li><li><a href="#corner">Hot corner</a></li><li><a href="#tools">Built-in tools</a></li><li><a href="#specs">Tech specs</a></li><li><a href="/about">About</a></li><li><a href="/more">More apps</a></li></ul></div>
+        <div><h2>Get SwiftX</h2><ul><li><a href="https://apps.microsoft.com/detail/9pk5wx5sswts">Microsoft Store</a></li><li><a href="/changelog">Release history</a></li><li><a href="https://github.com/framedparadox/SwiftX/releases">GitHub releases</a></li><li><a href="#start">Build from source</a></li></ul></div>
+        <div><h2>Support</h2><ul><li><a href="#faq">FAQ</a></li><li><a href="/feedback">Feedback &amp; suggestions</a></li><li><a href="https://github.com/framedparadox/SwiftX/issues">Report an issue</a></li><li><a href="https://github.com/framedparadox/SwiftX#readme">Documentation</a></li></ul></div>
+        <div><h2>Legal</h2><ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms and conditions</a></li><li><a href="https://github.com/framedparadox/SwiftX/blob/main/LICENSE">MIT Licence</a></li></ul></div>
+        <div><h2>More apps</h2><ul><li><a href="https://anchordock-app.com/">Anchor Dock</a></li><li><a href="https://keystore-studio.app/">Keystore Studio</a></li><li><a href="https://apps.microsoft.com/detail/9n9p794jzq7p">DockDev</a></li><li><a href="/more#skills-inspector">Skills Inspector</a></li><li><a href="/more">All apps</a></li></ul></div>
       </div>
       <div class="footer-legal">
         <span>Copyright © <span data-year>2026</span> SwiftX. Released under the MIT Licence.</span>
-        <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/framedparadox/SwiftX">GitHub</a></nav>
+        <nav aria-label="Legal"><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://github.com/framedparadox/SwiftX">GitHub</a></nav>
       </div>
     </div>
   </footer>

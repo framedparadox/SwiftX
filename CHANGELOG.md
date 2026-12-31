@@ -74,10 +74,8 @@ All notable changes to SwiftX will be documented in this file.
   Ukrainian, and Vietnamese join the existing 19, bringing the total to 29 languages plus System.
   All new tables are fully translated; any key a table doesn't cover falls back to English (US)
   as existing languages do.
-- **Store update checker** — SwiftX now polls the Microsoft Store in the background for available
-  updates and surfaces a notice in **Settings → About** when one is found, with a button to
-  install it. Nothing is downloaded automatically; the check is silent until there is something to
-  show.
+- **Store update check** — **Check for updates** in **Settings → About** asks the Microsoft Store
+  for a newer version and offers to install it. Nothing is checked or downloaded until you click.
 - **Tool window icons** — the Data Formatter, Secure values, Base64, and Certificate windows now
   carry the SwiftX mark as their taskbar and Alt+Tab icon, so they are distinguishable from a
   plain window at a glance.
