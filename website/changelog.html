@@ -273,6 +273,20 @@
             </div>
             <ul class="cl-items">
               <li class="cl-item"><b>Hexagon orbit items showed a square shadow and hover plate</b> — <code>ThemeShadow</code> always casts the rectangle of whatever element wears it, so a hexagon bubble's drop shadow and hover-state background were square plates behind the hexagon outline. Hexagon bubbles now get a composition drop shadow masked by their own outline, and their hover fill is applied to the hexagon shape itself.</li>
+              <li class="cl-item"><b>Configure Orbit label overlap</b> — the name pill for the Configure Orbit bubble in the hot corner quadrant preview now tracks its bubble's full y-offset rather than only half of it, so it clears the adjacent bubble instead of sitting on top of it.</li>
+              <li class="cl-item"><b>Group arc (notch) follows item shape</b> — the 30° notch marking a group bubble on the orbit dock and the settings canvas now samples the shape boundary at each sub-angle and connects the points with line segments, so it hugs a hexagon's flat faces, a squircle's blend of flat and curved edges, and a square's true corner distance rather than always drawing a circular arc. No change for Circle, which a circular arc already describes exactly.</li>
+              <li class="cl-item"><b>Dock bubble border in light mode</b> — removed the semi-transparent rim that was drawn over the acrylic edge in light mode; the bubble now shows a unified fill from centre to edge with no visible ring.</li>
+              <li class="cl-item"><b>Hexagon bubble square shadow on canvas</b> — hexagon items on the orbit canvas no longer cast a square drop-shadow; the shadow is skipped entirely for the hexagon shape so only the hexagonal fill is visible with no rectangular halo behind it.</li>
+            </ul>
+          </div>
+
+          <div class="cl-section cl-added">
+            <div class="cl-section-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              Added
+            </div>
+            <ul class="cl-items">
+              <li class="cl-item"><b>Hot corner pulse</b> — when the hot corner is enabled, the corner petal icon on the settings canvas pulses to draw attention to the active corner, replacing a mis-targeted animation that was running on the sidebar icon instead.</li>
             </ul>
           </div>
 
@@ -351,7 +365,7 @@
             <ul class="cl-items">
               <li class="cl-item"><b>Mouse trigger</b> — summon the orbit with a mouse button instead of the keyboard. Any button (Left, Right, Middle, X1, X2) on a long press, double-click, or single press. Middle + long press is the default. Configure it in <b>Settings → General → Invoke</b>; it runs alongside the keyboard shortcut and hot corner. New config keys: <code>MouseTriggerEnabled</code>, <code>MouseTriggerButton</code>, <code>MouseTriggerAction</code>.</li>
               <li class="cl-item"><b>10 new languages</b> — Czech, Danish, Greek, Indonesian, Norwegian, Romanian, Swedish, Thai, Ukrainian, and Vietnamese, bringing the total to 29 languages plus System. Any key a new table doesn't cover falls back to English (US).</li>
-              <li class="cl-item"><b>Store update checker</b> — SwiftX polls the Microsoft Store in the background and surfaces a notice in <b>Settings → About</b> when an update is available, with a one-click install button. Nothing is downloaded automatically; the check is silent until there is something to show.</li>
+              <li class="cl-item"><b>Store update check</b> — <b>Check for updates</b> in Settings → About asks the Microsoft Store for a newer version and offers to install it. Nothing is checked or downloaded until you click.</li>
               <li class="cl-item"><b>Tool window icons</b> — the Data Formatter, Secure values, Base64, and Certificate windows now show the SwiftX mark in the taskbar and Alt+Tab, making them distinguishable from a plain window at a glance.</li>
               <li class="cl-item"><b>Hand cursor in Orbit settings</b> — interactive controls in the sidebar (size, shape, radius, hover style) now show the pointer cursor on hover, making them feel clickable rather than flat.</li>
             </ul>

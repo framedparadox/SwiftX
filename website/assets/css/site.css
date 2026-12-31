@@ -490,7 +490,7 @@ kbd, .key {
 
 /* ---- Summon tiles ------------------------------------------------------- */
 
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .tile {
   position: relative; overflow: hidden; border-radius: 28px; background: var(--paper);
   padding: 36px 32px 0; min-height: 520px; display: flex; flex-direction: column;
