@@ -1,0 +1,9 @@
+# Permanent redirects for addresses Search Console still crawls.
+# _worker.js sends the same 301s when Pages Functions are enabled.
+/index.html / 301
+/about.html /about 301
+/changelog.html /changelog 301
+/feedback.html /feedback 301
+/more.html /more 301
+/privacy.html /privacy 301
+/terms.html /terms 301
